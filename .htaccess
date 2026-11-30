@@ -1,8 +1,8 @@
 # BEGIN Jays WordPress .htaccess
 # ======================================================================================================================
 # JAY'S WORDPRESS .HTACCESS
-# Version:      2.11.24
-# Released:     2026-11-17
+# Version:      2.11.25
+# Released:     2026-11-30
 # Repository:   https://github.com/JayHoltslander/jays-wp-htaccess
 #
 # A production-tested .htaccess template for WordPress websites designed to maximize performance,
@@ -779,12 +779,13 @@ FileETag None
 
 	# 3. Block Developer Manifests, Lockfiles & Cloud Credentials (composer.json, .pem, .key, GCP/AWS/Firebase keys, Docker Compose v2)
 	RewriteRule (^|/)(package\.json|package-lock\.json|composer\.json|composer\.lock|yarn\.lock|pnpm-lock\.yaml|bun\.lockb|tsconfig\.json|(\.vite|dist/\.vite|dist|build)/manifest\.json|(build|routes|prerender)-manifest\.json|webpack\.config\.(js|ts)|vite\.config\.(js|ts)|aws-exports\.js|(env|runtime|app)\.config\.(js|ts)|(env|__env|env-config|runtime-config)\.js)$ - [F,L,NC]
-	RewriteRule (client[-_]?secrets?|oauth[-_]?(client[-_]?)?secret|firebase([-_]?(adminsdk|config|key|admin))?|service[-_]?account|serviceAccountKey|credentials|secrets|gcp[-_]?(credentials|key|sa|service[-_0-9a-zA-Z]*)|google[-_]?(credentials|key|services)|gc-service|push_config|keyfile|sa|application_default_credentials)\.(json|ya?ml|js)$ - [F,L,NC]
+	RewriteRule (client[-_]?secrets?|oauth[-_]?(client[-_]?)?secret|firebase([-_]?(adminsdk|config|key|admin))?|service[-_]?account([-_\.]?key)?|serviceAccountKey|credentials|secrets|gcp[-_]?(credentials|key|sa|service[-_0-9a-zA-Z]*)|google[-_]?(credentials|key|services)|gc-service|push_config|keyfile|sa|application_default_credentials)\.(json|ya?ml|js)$ - [F,L,NC]
 	RewriteRule (^|/)__/firebase(/.*)?$ - [F,L,NC]
 	RewriteRule (^|/)((id_rsa|id_dsa|id_ecdsa|id_ed25519|private[-_.]?key)(\.(key|pem|pub))?|(server|localhost|host|key|cert|ssl|tls|domain|privkey|service)\.(key|pem|pub))$ - [F,L,NC]
+	RewriteRule (^|/)\.?aws/credentials$ - [F,L,NC]
 	RewriteRule (terraform[-_0-9a-zA-Z./]*\.(tfstate|tfvars(\.json)?)|[-_0-9a-zA-Z]*\.auto\.tfvars|rclone\.conf|Dockerfile|Capfile|Jenkinsfile)$ - [F,L,NC]
 	RewriteRule (^|/)((docker-compose|compose)([-_./0-9a-zA-Z]*)?|values|serverless|azure-pipelines)\.ya?ml$ - [F,L,NC]
-	RewriteRule (^|/)(appsettings(\.[-_0-9a-zA-Z]+)?\.json|(application|bootstrap|sentry)([-_0-9a-zA-Z]+)?\.(properties|ya?ml)|sentry\.properties|(turbo|nx|lerna|rush|ngsw)\.json|(local\.settings|bucket-policy)\.json|vercel\.json|railway\.(json|toml)|fly\.toml|wrangler\.toml|netlify\.toml|samconfig\.toml|supabase/config\.toml|Dockerrun\.aws\.json|sftp-config\.json|installed\.json|(admin|key|config|settings|deployment-config|app-config|configuration)\.json)$ - [F,L,NC]
+	RewriteRule (^|/)(appsettings(\.[-_0-9a-zA-Z]+)?\.json|(application|bootstrap|sentry)([-_0-9a-zA-Z]+)?\.(properties|ya?ml)|sentry\.properties|(turbo|nx|lerna|rush|ngsw)\.json|(local\.settings|bucket-policy)\.json|vercel\.json|railway\.(json|toml)|fly\.toml|wrangler\.toml|netlify\.toml|samconfig\.toml|supabase/config\.toml|Dockerrun\.aws\.json|sftp-config\.json|installed\.json|(admin|key|config|settings|deployment-config|app-config|configuration|meta)\.json)$ - [F,L,NC]
 	RewriteRule (^|/)(openai|azure-openai|bedrock|gemini|aws-bedrock|vertex|vertex-ai|vertex-ai-credentials)\.(json|config|env|ya?ml)$ - [F,L,NC]
 	RewriteRule (^|/)(amplifyconfiguration|secrets|credentials|auth|mailer?|smtp|gitlab-runner)\.(json|toml|ya?ml)$ - [F,L,NC]
 	RewriteRule (^|/)gitlab-runner(/.*)?$ - [F,L,NC]
@@ -815,20 +816,20 @@ FileETag None
 	# Optional: Block all downloadable archives (Do NOT enable if legitimately selling digital products via WooCommerce/EDD)
 	# RewriteRule \.(tar|gz|tgz|zip|rar)$ - [F,L,NC]
 
-	# Optional: Block Staged Roots & Secondary Subdirectory Probes (/wp, /wordpress, /bk, /main, /new, /bc, /cms, /tmp, /temp)
+	# Optional: Block Staged Roots & Secondary Subdirectory Probes (/wp, /wordpress, /bk, /main, /new, /bc, /cms, /site1, /blog2, /tmp, /temp)
 	# Automated scanners probe for secondary WordPress installs (/wp, /wordpress), staged backups (/bk), or older/temp roots.
 	# (!) CAUTION: Do NOT uncomment if your WordPress core files reside in a subdirectory (e.g. /wp/ or /wordpress/), or if your
-	# site legitimately uses '/main', '/new' ("What's New", "New Products"), '/bc' (British Columbia), '/cms', '/tmp', or '/temp'.
+	# site legitimately uses '/main', '/new' ("What's New", "New Products"), '/bc' (British Columbia), '/cms', '/site1', '/blog2', '/tmp', or '/temp'.
 	# Note: Guarding with !-f / !-d does NOT protect database-backed WordPress page slugs, so this block remains optional.
 	# RewriteCond %{REQUEST_FILENAME} !-f
 	# RewriteCond %{REQUEST_FILENAME} !-d
-	# RewriteRule ^(wordpress|wp|bk|main|new|bc|cms|tmp|temp)(/.*)?$ - [F,L,NC]
+	# RewriteRule ^(wordpress|wp|bk|main|new|bc|cms|site1|blog2|tmp|temp)(/.*)?$ - [F,L,NC]
 
 	# 5. Block Known Web Shells, Diagnostic Files, DB Managers & Framework RCE Probes (c99, terminal-xhr, adminer, phpinfo)
 	RewriteRule (abcd\.php|goods\.php|wp-good\.php|classwithtostring\.php|eval-stdin\.php|alfa.*\.php|wso.*\.php|c99.*\.php|r57.*\.php|b374k.*\.php|shell\.php|cmd\.php|_?adminer.*\.php|sql\.php|editor\.php|phpmyadmin|sphider|sslmgr|database/manager|tiki-login|login_up\.php|alfacgiapi|acp\.php) - [F,L,NC]
-	RewriteRule (wp-plain\.php|wp-access\.php|xmrlpc\.php|epinyins\.php|ioxi-o\.php|wp_filemanager\.php|tinyfilemanager.*\.php|makeasmtp\.php|this_is_a_new_hello_world\.php|init-notica\.php|BDKR28WP\.php|3PJcpMFsD8B\.php|myglu\.php|lanbai\.php|ebkid\.php|opsh\.php|wp-logis\.php|wp-trbacks\.php|class-walker-footer-dev\.php|wp_blog_footer\.php|wp_blog_foo\.php|wp-conflg\.php|schallfuns\.php|hplfuns\.php|worksec\.php|postnews\.php|wp-wlx\.php|wp-gans\.php|ms-edit\.php|lowfile\.php|fling\.php|bytkl\.php|Component\.php|xwpg\.php|atomlib\.php|wp-info\.php|coffexiumimage\.php|dairg\.php|domvf\.php|flamini\.php|fpwch\.php|kerang\.php) - [F,L,NC]
-	RewriteRule ^(simple|sm|wp|debug|themes|go|about|f35|file5|b8|buy|fff|css|images|cc|edit|rip|abc|403|404|term|hplfuns|motu|kir|php8|worksec|dex|atomlib|wp-info|content|user|settings)\.php$ - [F,L,NC]
-	RewriteRule ^(img|cong|item|llw|ab|coffexiumimage|dairg|domvf|flamini|fpwch|inx|kerang|lv|xx|bro|xda|berlin|xie|fm|we|1010|300_n|new|awp|fferr|mp4|akcc|bb|ok|tes|ee|first|0e|asa)\.php$ - [F,L,NC]
+	RewriteRule (wp-plain\.php|wp-access\.php|xmrlpc\.php|epinyins\.php|ioxi-o\.php|wp_filemanager\.php|tinyfilemanager.*\.php|makeasmtp\.php|this_is_a_new_hello_world\.php|init-notica\.php|BDKR28WP\.php|3PJcpMFsD8B\.php|myglu\.php|lanbai\.php|ebkid\.php|opsh\.php|wp-logis\.php|wp-trbacks\.php|class-walker-footer-dev\.php|wp-blog\.php|wp_blog_footer\.php|wp_blog_foo\.php|flower\.php|dropdown\.php|class-t\.api\.php|wp-conflg\.php|schallfuns\.php|hplfuns\.php|worksec\.php|postnews\.php|wp-wlx\.php|wp-gans\.php|ms-edit\.php|lowfile\.php|fling\.php|bytkl\.php|Component\.php|xwpg\.php|atomlib\.php|wp-info\.php|coffexiumimage\.php|dairg\.php|domvf\.php|flamini\.php|fpwch\.php|kerang\.php) - [F,L,NC]
+	RewriteRule ^(simple|sm|wp|debug|themes|go|about|f35|file5|b8|buy|fff|css|images|cc|edit|rip|abc|403|404|term|hplfuns|motu|kir|php8|worksec|dex|atomlib|wp-info|content|user|settings|defaults|lock|class|manager|tiny|mini)\.php$ - [F,L,NC]
+	RewriteRule ^(img|cong|item|llw|ab|coffexiumimage|dairg|domvf|flamini|fpwch|inx|kerang|lv|xx|bro|xda|berlin|xie|fm|we|1010|300_n|new|awp|fferr|mp4|akcc|bb|ok|tes|ee|first|0e|asa|0x|ty)\.php$ - [F,L,NC]
 	RewriteRule ^(index|function)/function\.php$ - [F,L,NC]
 	RewriteRule ^wp-admin/(css/(admin|colors/[^/]+/filemanager_nop)|images/admin)\.php$ - [F,L,NC]
 	RewriteRule ^wp-content/plugins/(canto/includes/lib/sizes|brandfolder/callback|fix/(up|000)|pwnd/(pwnd|as))\.php - [F,L,NC]
@@ -897,8 +898,8 @@ FileETag None
 	RewriteRule ^(webmail|roundcube|mailbox|sogo)(/.*)?$ - [F,L,NC]
 
 	# Optional: Block Generic SaaS Portal & E-Commerce Probes (Non-eCommerce Sites Only)
-	# (!) E-COMMERCE / WOOCOMMERCE CAUTION: Do NOT uncomment if your site uses WooCommerce (/checkout, /account, /my-account) or has a /pricing page.
-	# RewriteRule ^(account|my-account|checkout|pricing)(/.*)?$ - [F,L,NC]
+	# (!) E-COMMERCE / WOOCOMMERCE CAUTION: Do NOT uncomment if your site uses WooCommerce (/shop, /store, /checkout, /account, /my-account) or has a /pricing or /portal page.
+	# RewriteRule ^(account|my-account|checkout|pricing|portal|shop|store)(/.*)?$ - [F,L,NC]
 
 	# 6c. Block AI / Model Context Protocol (MCP), Emerging Protocol Crawlers & SSE Discovery Probes
 	# Blocks developer MCP endpoints and unauthorized server-sent event probes.
@@ -926,6 +927,7 @@ FileETag None
 	# Block URL-Encoded Slash Bypasses (%2F) probing admin, dashboard, settings, config, or nested .env
 	RewriteRule (^|/)[-_0-9a-zA-Z]*%2[fF]\.env - [F,L,NC]
 	RewriteRule ^%2[fF](admin|dashboard|settings|api) - [F,L,NC]
+	RewriteRule (^|/|%2[fF])(%2[eE]|\.)(aws|env|git|kube|ssh|s3cfg)(/|%2[fF]|$) - [F,L,NC]
 	RewriteCond %{THE_REQUEST} "^[A-Z]{3,9}[ ]+/%252[fF]" [NC,OR]
 	RewriteCond %{REQUEST_URI} ^/%2[fF](admin|dashboard|settings|api) [NC]
 	RewriteRule .* - [F,L]
