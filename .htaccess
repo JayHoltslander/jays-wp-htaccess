@@ -1,8 +1,8 @@
 # BEGIN Jays WordPress .htaccess
 # ======================================================================================================================
 # JAY'S WORDPRESS .HTACCESS
-# Version:      2.11.25
-# Released:     2026-11-30
+# Version:      2.11.26
+# Released:     2026-12-04
 # Repository:   https://github.com/JayHoltslander/jays-wp-htaccess
 #
 # A production-tested .htaccess template for WordPress websites designed to maximize performance,
@@ -816,19 +816,19 @@ FileETag None
 	# Optional: Block all downloadable archives (Do NOT enable if legitimately selling digital products via WooCommerce/EDD)
 	# RewriteRule \.(tar|gz|tgz|zip|rar)$ - [F,L,NC]
 
-	# Optional: Block Staged Roots & Secondary Subdirectory Probes (/wp, /wordpress, /bk, /main, /new, /bc, /cms, /site1, /blog2, /tmp, /temp)
+	# Optional: Block Staged Roots & Secondary Subdirectory Probes (/wp, /wordpress, /bk, /main, /new, /bc, /cms, /site1, /blog2, /website, /web, /ftp, /tmp, /temp)
 	# Automated scanners probe for secondary WordPress installs (/wp, /wordpress), staged backups (/bk), or older/temp roots.
 	# (!) CAUTION: Do NOT uncomment if your WordPress core files reside in a subdirectory (e.g. /wp/ or /wordpress/), or if your
-	# site legitimately uses '/main', '/new' ("What's New", "New Products"), '/bc' (British Columbia), '/cms', '/site1', '/blog2', '/tmp', or '/temp'.
+	# site legitimately uses '/main', '/new' ("What's New", "New Products"), '/bc' (British Columbia), '/cms', '/site1', '/blog2', '/website', '/web', '/ftp', '/tmp', or '/temp'.
 	# Note: Guarding with !-f / !-d does NOT protect database-backed WordPress page slugs, so this block remains optional.
 	# RewriteCond %{REQUEST_FILENAME} !-f
 	# RewriteCond %{REQUEST_FILENAME} !-d
-	# RewriteRule ^(wordpress|wp|bk|main|new|bc|cms|site1|blog2|tmp|temp)(/.*)?$ - [F,L,NC]
+	# RewriteRule ^(wordpress|wp|bk|main|new|bc|cms|site1|blog2|website|web|ftp|tmp|temp)(/.*)?$ - [F,L,NC]
 
 	# 5. Block Known Web Shells, Diagnostic Files, DB Managers & Framework RCE Probes (c99, terminal-xhr, adminer, phpinfo)
 	RewriteRule (abcd\.php|goods\.php|wp-good\.php|classwithtostring\.php|eval-stdin\.php|alfa.*\.php|wso.*\.php|c99.*\.php|r57.*\.php|b374k.*\.php|shell\.php|cmd\.php|_?adminer.*\.php|sql\.php|editor\.php|phpmyadmin|sphider|sslmgr|database/manager|tiki-login|login_up\.php|alfacgiapi|acp\.php) - [F,L,NC]
 	RewriteRule (wp-plain\.php|wp-access\.php|xmrlpc\.php|epinyins\.php|ioxi-o\.php|wp_filemanager\.php|tinyfilemanager.*\.php|makeasmtp\.php|this_is_a_new_hello_world\.php|init-notica\.php|BDKR28WP\.php|3PJcpMFsD8B\.php|myglu\.php|lanbai\.php|ebkid\.php|opsh\.php|wp-logis\.php|wp-trbacks\.php|class-walker-footer-dev\.php|wp-blog\.php|wp_blog_footer\.php|wp_blog_foo\.php|flower\.php|dropdown\.php|class-t\.api\.php|wp-conflg\.php|schallfuns\.php|hplfuns\.php|worksec\.php|postnews\.php|wp-wlx\.php|wp-gans\.php|ms-edit\.php|lowfile\.php|fling\.php|bytkl\.php|Component\.php|xwpg\.php|atomlib\.php|wp-info\.php|coffexiumimage\.php|dairg\.php|domvf\.php|flamini\.php|fpwch\.php|kerang\.php) - [F,L,NC]
-	RewriteRule ^(simple|sm|wp|debug|themes|go|about|f35|file5|b8|buy|fff|css|images|cc|edit|rip|abc|403|404|term|hplfuns|motu|kir|php8|worksec|dex|atomlib|wp-info|content|user|settings|defaults|lock|class|manager|tiny|mini)\.php$ - [F,L,NC]
+	RewriteRule ^(simple|sm|wp|debug|themes|go|about|f35|file5|b8|buy|fff|css|images|cc|edit|rip|abc|403|404|term|hplfuns|motu|kir|php8|worksec|dex|atomlib|wp-info|content|user|settings|defaults|lock|class|manager|tiny|mini|post|footer|main|style|wp-manager)\.php$ - [F,L,NC]
 	RewriteRule ^(img|cong|item|llw|ab|coffexiumimage|dairg|domvf|flamini|fpwch|inx|kerang|lv|xx|bro|xda|berlin|xie|fm|we|1010|300_n|new|awp|fferr|mp4|akcc|bb|ok|tes|ee|first|0e|asa|0x|ty)\.php$ - [F,L,NC]
 	RewriteRule ^(index|function)/function\.php$ - [F,L,NC]
 	RewriteRule ^wp-admin/(css/(admin|colors/[^/]+/filemanager_nop)|images/admin)\.php$ - [F,L,NC]
@@ -871,7 +871,7 @@ FileETag None
 	RewriteRule ^sensorlist\.htm$ - [F,L,NC]
 	RewriteRule ^(ext-js/app/common/zld_product_spec\.js|install/kaseyalatestversion\.xml|server\.login\.xsi)$ - [F,L,NC]
 	RewriteRule ^(jmx-console|phppgadmin|pentaho|libs/granite|irj|atg/bcc|bin/login/XWiki|cvsroot)(/.*)?$ - [F,L,NC]
-	RewriteRule ^(global-protect|administrator|jm-ajax/upload_file|webdav|phpmyadm|phpwebalbum|phpsqliteadmin|pmysqladmin)(/.*)?$ - [F,L,NC]
+	RewriteRule ^(global-protect|administrator|jm-ajax/upload_file|modules/mod_simplefileupload|webdav|phpmyadm|phpwebalbum|phpsqliteadmin|pmysqladmin)(/.*)?$ - [F,L,NC]
 	RewriteRule ^(host-)?manager/(html|status)$ - [F,L,NC]
 	RewriteRule ^scriptText/?$ - [F,L,NC]
 	RewriteRule ^(vuln\.htm|static/admin/javascript/hetong\.js)$ - [F,L,NC]
