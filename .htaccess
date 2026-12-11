@@ -1,8 +1,8 @@
 # BEGIN Jays WordPress .htaccess
 # ======================================================================================================================
 # JAY'S WORDPRESS .HTACCESS
-# Version:      2.11.27
-# Released:     2026-12-07
+# Version:      2.11.28
+# Released:     2026-12-11
 # Repository:   https://github.com/JayHoltslander/jays-wp-htaccess
 #
 # A production-tested .htaccess template for WordPress websites designed to maximize performance,
@@ -778,7 +778,7 @@ FileETag None
 	RewriteRule ^app/etc/(env\.php|local\.xml)$ - [F,L,NC]
 
 	# 3. Block Developer Manifests, Lockfiles & Cloud Credentials (composer.json, .pem, .key, GCP/AWS/Firebase keys, Docker Compose v2)
-	RewriteRule (^|/)(package\.json|package-lock\.json|composer\.json|composer\.lock|yarn\.lock|pnpm-lock\.yaml|bun\.lockb|tsconfig\.json|(\.vite|dist/\.vite|dist|build)/manifest\.json|(build|routes|prerender)-manifest\.json|webpack\.config\.(js|ts)|vite\.config\.(js|ts)|aws-exports\.js|(env|runtime|app)\.config\.(js|ts)|(env|__env|env-config|runtime-config)\.js)$ - [F,L,NC]
+	RewriteRule (^|/)(package\.json|package-lock\.json|composer\.json|composer\.lock|yarn\.lock|pnpm-lock\.yaml|bun\.lockb|tsconfig\.json|(\.vite|dist/\.vite|dist|build)/manifest\.json|(build|routes|prerender)-manifest\.json|webpack\.config\.(js|ts)|vite\.config\.(js|ts)|next\.config\.(js|mjs|ts)|aws-exports\.js|(env|runtime|app)\.config\.(js|ts)|(env|__env|env-config|runtime-config)\.js)$ - [F,L,NC]
 	RewriteRule (client[-_]?secrets?|oauth[-_]?(client[-_]?)?secret|firebase([-_]?(adminsdk|config|key|admin))?|service[-_]?account([-_\.]?key)?|serviceAccountKey|credentials|secrets|gcp[-_]?(credentials|key|sa|service[-_0-9a-zA-Z]*)|google[-_]?(credentials|key|services)|gc-service|push_config|keyfile|sa|application_default_credentials)\.(json|ya?ml|js)$ - [F,L,NC]
 	RewriteRule (^|/)__/firebase(/.*)?$ - [F,L,NC]
 	RewriteRule (^|/)((id_rsa|id_dsa|id_ecdsa|id_ed25519|private[-_.]?key)(\.(key|pem|pub))?|(server|localhost|host|key|cert|ssl|tls|domain|privkey|service)\.(key|pem|pub))$ - [F,L,NC]
@@ -848,6 +848,10 @@ FileETag None
 	RewriteRule ^(inc/module/vod|transfer/zz_bbin)\.php$ - [F,L,NC]
 	RewriteCond %{REQUEST_FILENAME} !-f
 	RewriteRule (^|/)scripts/setup\.php$ - [F,L,NC]
+	RewriteRule ^(wp-configs|wp-links|wp-Iogin|wp-fm|wp-xserver|wp-files|wp_|wpas|xmlrpcs|xmlrc|thoms|file2|fi2|connects|link-parse-opml|bolt|sos|ccc|bnmtp|opomo|gjbyv|tyt|cwclass|av|dyukl|sag|robots|ac|cost|adminner|amdin|admiin|elFinderConnector\.class|PHP-Shells|fileman|gecko-litespeed|gecko-new|ioxi-1|joomla-templates|comfunctions|class-wp-filesystem-base|sxo)\.php$ - [F,L,NC]
+	RewriteRule ^(dev|class\.api|core|lib|byp|plugins|readme|upload|funs|fond|mah|text|ant|geforce|sallu|wander|superr|brand|congeree|contact|contacts|functions|gafvgtj|gf|gfile|gulu|hao|header|hinfofuns|huya|man|max|mifta|multirole|sitemap|xBrain|browse|doc|baxa1|xp|HAvr34|hu78ww657|pikuu|ultradybbuks|baba|gaxby|gigi|2su34|frr|myglu20|br|server|s8162|gettest|1ac|als|geck|insc|min|mmrp|reviall|whi|como|daws|lanz|ho|access|asx|bs1|cloud|credits|ebs|engine|fix|load|mar|menu|nqfvanbd|odd|options|qvbgifxl|sets|sidwsi|st|stories-post|system|ultra|ups|uslipjzt|wi|ae|alpha|bak)\.php$ - [F,L,NC]
+	RewriteRule ^(about/sxo|core/403|twenty/twenty)\.php$ - [F,L,NC]
+	RewriteRule ^wp-content/plugins/simple/simple\.php$ - [F,L,NC]
 
 	# 5b. Block GraphQL Introspection Probes (ENABLED BY DEFAULT)
 	# Catches root (/graphql), versioned (/v1/graphql), and API-prefixed (/api/graphql) endpoints.
@@ -881,6 +885,7 @@ FileETag None
 	RewriteRule (^|/)userfiles/x(/.*)?$ - [F,L,NC]
 	RewriteRule (^|/)(@fs|@vite|__vite|_astro) - [F,L,NC]
 	RewriteRule ^(404javascript\.js|404testpage[0-9a-f]+)$ - [F,L,NC]
+	RewriteRule ^(zabbix/favicon\.ico|evox/about|js/NewWindow_2_all\.js|static/historypage\.js)$ - [F,L,NC]
 
 	# Optional: Block Jenkins Script Console /script Probe (Verify no legitimate /script WordPress page exists first)
 	# RewriteRule ^script/?$ - [F,L,NC]
