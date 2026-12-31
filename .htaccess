@@ -1,8 +1,8 @@
 # BEGIN Jays WordPress .htaccess
 # ======================================================================================================================
 # JAY'S WORDPRESS .HTACCESS
-# Version:      2.11.28
-# Released:     2026-12-11
+# Version:      2.11.29
+# Released:     2026-12-31
 # Repository:   https://github.com/JayHoltslander/jays-wp-htaccess
 #
 # A production-tested .htaccess template for WordPress websites designed to maximize performance,
@@ -748,9 +748,12 @@ FileETag None
 	RewriteCond %{REQUEST_FILENAME} -f
 	RewriteRule ^ - [L]
 
-	# Fast 404 for missing source maps, root icons & crawler manifests (Prevents heavy WordPress 404 execution)
+	# Fast 404 for missing source maps, root icons, PWA manifests, service workers & root jquery.js (Prevents heavy WordPress 404 execution)
+	# (!) PWA PLUGIN NOTICE: If using a WordPress PWA plugin that dynamically serves virtual /manifest.json or /sw.js via PHP, omit those tokens.
 	RewriteCond %{REQUEST_FILENAME} !-f
-	RewriteRule (\.map|favicon\.ico|apple-touch-icon.*\.png|meta\.json)$ - [R=404,L,NC]
+	RewriteRule (\.map|favicon\.ico|apple-touch-icon.*\.png|(meta|manifest)\.json)$ - [R=404,L,NC]
+	RewriteCond %{REQUEST_FILENAME} !-f
+	RewriteRule ^(sw|service-worker|jquery)\.js$ - [R=404,L,NC]
 </IfModule>
 
 
@@ -778,7 +781,7 @@ FileETag None
 	RewriteRule ^app/etc/(env\.php|local\.xml)$ - [F,L,NC]
 
 	# 3. Block Developer Manifests, Lockfiles & Cloud Credentials (composer.json, .pem, .key, GCP/AWS/Firebase keys, Docker Compose v2)
-	RewriteRule (^|/)(package\.json|package-lock\.json|composer\.json|composer\.lock|yarn\.lock|pnpm-lock\.yaml|bun\.lockb|tsconfig\.json|(\.vite|dist/\.vite|dist|build)/manifest\.json|(build|routes|prerender)-manifest\.json|webpack\.config\.(js|ts)|vite\.config\.(js|ts)|next\.config\.(js|mjs|ts)|aws-exports\.js|(env|runtime|app)\.config\.(js|ts)|(env|__env|env-config|runtime-config)\.js)$ - [F,L,NC]
+	RewriteRule (^|/)(package\.json|package-lock\.json|composer\.json|composer\.lock|yarn\.lock|pnpm-lock\.yaml|bun\.lockb|tsconfig\.json|(\.vite|dist/\.vite|dist|build)/manifest\.json|(asset|build|mix|prerender|routes|webpack)-manifest\.json|runtime-config\.json|webpack\.config\.(js|ts)|vite\.config\.(js|ts)|next\.config\.(js|mjs|ts)|aws-exports\.js|(env|runtime|app)\.config\.(js|ts)|(env|__env|env-config|runtime-config)\.js)$ - [F,L,NC]
 	RewriteRule (client[-_]?secrets?|oauth[-_]?(client[-_]?)?secret|firebase([-_]?(adminsdk|config|key|admin))?|service[-_]?account([-_\.]?key)?|serviceAccountKey|credentials|secrets|gcp[-_]?(credentials|key|sa|service[-_0-9a-zA-Z]*)|google[-_]?(credentials|key|services)|gc-service|push_config|keyfile|sa|application_default_credentials)\.(json|ya?ml|js)$ - [F,L,NC]
 	RewriteRule (^|/)__/firebase(/.*)?$ - [F,L,NC]
 	RewriteRule (^|/)((id_rsa|id_dsa|id_ecdsa|id_ed25519|private[-_.]?key)(\.(key|pem|pub))?|(server|localhost|host|key|cert|ssl|tls|domain|privkey|service)\.(key|pem|pub))$ - [F,L,NC]
@@ -852,6 +855,9 @@ FileETag None
 	RewriteRule ^(dev|class\.api|core|lib|byp|plugins|readme|upload|funs|fond|mah|text|ant|geforce|sallu|wander|superr|brand|congeree|contact|contacts|functions|gafvgtj|gf|gfile|gulu|hao|header|hinfofuns|huya|man|max|mifta|multirole|sitemap|xBrain|browse|doc|baxa1|xp|HAvr34|hu78ww657|pikuu|ultradybbuks|baba|gaxby|gigi|2su34|frr|myglu20|br|server|s8162|gettest|1ac|als|geck|insc|min|mmrp|reviall|whi|como|daws|lanz|ho|access|asx|bs1|cloud|credits|ebs|engine|fix|load|mar|menu|nqfvanbd|odd|options|qvbgifxl|sets|sidwsi|st|stories-post|system|ultra|ups|uslipjzt|wi|ae|alpha|bak)\.php$ - [F,L,NC]
 	RewriteRule ^(about/sxo|core/403|twenty/twenty)\.php$ - [F,L,NC]
 	RewriteRule ^wp-content/plugins/simple/simple\.php$ - [F,L,NC]
+	RewriteRule ^(wp-cli|wp-fmfile|wp-admin|wp-seo|wp-l0gin|wp-back|wp-commentin|wp-core|edit-comments|moderation|tools|pages|index_|2index)\.php$ - [F,L,NC]
+	RewriteRule ^(gecko|ini|link|custom-plugin|moddofuns|filefuns|filemanager|file-manager|mail|files|classsmtps|vv|json|uploader|feedback|ova-tools|repeater|gebase|hehehehe|xl|favicon|send|us|dialog|used|xpw|ge|samll|MYK4TJEfFvO|xz|leafmailer.*)\.php$ - [F,L,NC]
+	RewriteRule ^(plugins/xt\.php|images/images/about\.php|chosen)$ - [F,L,NC]
 
 	# 5b. Block GraphQL Introspection Probes (ENABLED BY DEFAULT)
 	# Catches root (/graphql), versioned (/v1/graphql), and API-prefixed (/api/graphql) endpoints.
@@ -914,6 +920,9 @@ FileETag None
 	# are explicitly PERMITTED to support search engines, AI crawler discovery (GEO), and SEO plugins (Yoast, RankMath, etc.).
 	RewriteRule ^(mcp|sse)(/|$) - [F,L,NC]
 	RewriteRule (^|/)\.well-known/ucp(/|$) - [F,L,NC]
+	# Block OIDC / OAuth2 server metadata & bare .well-known/ probes (preserves acme-challenge, security.txt, tdmrep.json, etc.)
+	# (!) OIDC / OAUTH IDP NOTICE: Comment out if operating WordPress as an OAuth2 / OpenID Connect Identity Provider.
+	RewriteRule ^\.well-known/(openid-configuration|oauth-authorization-server)?/?$ - [F,L,NC]
 
 	# 7. Block Malicious Query String Injections & Directory Traversal Exploits (eval, base64, <script, ../, abspath=)
 	RewriteCond %{QUERY_STRING} (base64_encode|base64_decode|eval\(|<script|GLOBALS\[|_REQUEST\[|\.\./|\.\.%2f|fgt_lang|abspath=) [NC]
@@ -980,6 +989,21 @@ FileETag None
 	RewriteCond %{HTTP:Authorization} ^$
 	RewriteCond %{REQUEST_URI} (^|/)wp-json/batch/v[0-9]+(/|$) [NC,OR]
 	RewriteCond %{QUERY_STRING} rest_route=(/|%2f)batch/v[0-9]+(/|&|$) [NC]
+	RewriteRule .* - [F,L]
+
+	# 10d. Block Unauthenticated Admin Plugin REST Fuzzing (Redirection, Yoast Config, Wordfence Passkey GET)
+	# Exempts logged-in WordPress sessions and Authorization headers; preserves public /wp-json/yoast/v1/get_head and POST passkey logins.
+	RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
+	RewriteCond %{REQUEST_URI} (^|/)wp-json/wordfence-login-security/v1/internal/passkey-login/ [NC]
+	RewriteRule .* - [F,L]
+	RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
+	RewriteCond %{QUERY_STRING} rest_route=(/|%2f)wordfence-login-security(/|%2f)v1(/|%2f)internal(/|%2f)passkey-login(/|%2f) [NC]
+	RewriteRule .* - [F,L]
+
+	RewriteCond %{HTTP_COOKIE} !wordpress_logged_in_ [NC]
+	RewriteCond %{HTTP:Authorization} ^$
+	RewriteCond %{REQUEST_URI} (^|/)wp-json/(redirection/v1/|yoast/v1/(configuration|complete_task|workouts|indexing|link-indexing|bulk_editor|alerts|integrations|statistics)(/|$)) [NC,OR]
+	RewriteCond %{QUERY_STRING} rest_route=(/|%2f)(redirection(/|%2f)v1(/|%2f)|yoast(/|%2f)v1(/|%2f)(configuration|complete_task|workouts|indexing|link-indexing|bulk_editor|alerts|integrations|statistics)(/|%2f|&|$)) [NC]
 	RewriteRule .* - [F,L]
 
 	# Optional: Block Rank Math SEO REST Reconnaissance (Non-RankMath Sites Only)
